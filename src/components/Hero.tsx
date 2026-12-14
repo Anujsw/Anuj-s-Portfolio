@@ -13,8 +13,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenMenu }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const nameRef = useRef<HTMLHeadingElement>(null);
-  const tagORef = useRef<HTMLSpanElement>(null);
-  const tagCRef = useRef<HTMLSpanElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -60,17 +58,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenMenu }) => {
       a.style.left = `${padLeft}px`;
       a.style.top = `${topPos}px`;
 
-      const updatedRect = a.getBoundingClientRect();
-      const stageRect = r.getBoundingClientRect();
-
-      if (tagORef.current) {
-        tagORef.current.style.left = `${padLeft}px`;
-        tagORef.current.style.top = `${topPos - 18}px`;
-      }
-      if (tagCRef.current) {
-        tagCRef.current.style.left = `${updatedRect.right - stageRect.left - 34}px`;
-        tagCRef.current.style.top = `${updatedRect.bottom - stageRect.top + 8}px`;
-      }
     };
 
     fitName();
@@ -119,12 +106,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenMenu }) => {
               <span aria-hidden="true">u</span>
               <span aria-hidden="true">j</span>
             </h1>
-            <span className="ah-tag" ref={tagORef} aria-hidden="true">
-              &lt;h1&gt;
-            </span>
-            <span className="ah-tag" ref={tagCRef} aria-hidden="true">
-              &lt;/h1&gt;
-            </span>
           </div>
 
           <div className="ah-portrait-wrap">
